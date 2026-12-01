@@ -5,7 +5,7 @@ Update this file in every PR that changes the theme. How to build, verify and
 publish is in [README.md](README.md).
 
 **Live in the platform:** `v1.4.21` (2026-10-06).
-**In progress:** `v1.4.45` (WhatsApp template editor above the menu and top bar).
+**In progress:** `v1.4.46` (Oportunidades lead panel: top no longer cut, no square boxes behind messages).
 
 ## Releases
 
@@ -82,7 +82,8 @@ publish is in [README.md](README.md).
 | v1.4.42 | feat | Ayuda y asistencia ("?" button and drawer) back in the agency view; still hidden in sub-accounts | published |
 | v1.4.43 | fix | Contact detail: Ask AI promo reads Ask BRANIA (es/en), tags "1 more" fits its pill, rounded selected tab, custom field groups on the page surface, flat Contact Details bar, footer without grey line, rounded sunken composer, resize grips in the divider color | published |
 | v1.4.44 | fix | Tablero after a platform update: widget cards back (the platform's new !important card rule beat the theme), Editar tablero readable (now a secondary button), Google Analytics / Business Profile labels on the new layout | published |
-| v1.4.45 | fix | Configuración › WhatsApp › Crear plantilla: the full-window editor no longer under the menu and the top bar (its own bar with Cancelar / Siguiente visible) | |
+| v1.4.45 | fix | Configuración › WhatsApp › Crear plantilla: the full-window editor no longer under the menu and the top bar (its own bar with Cancelar / Siguiente visible) | published |
+| v1.4.46 | fix | Oportunidades › lead panel (click on the contact): name and buttons no longer under the top bar; messages and activity lines without the square gray box | |
 
 Tooling without a release: rules diff expands shorthands, build color lock (#6).
 
@@ -204,7 +205,14 @@ Consistency (many pages): the platform mixes *usted* and *tú*, and uses Spain S
 
 ## Design fixes
 
-### v1.4.45: WhatsApp template editor
+### v1.4.46: Oportunidades lead panel
+
+| Change | Where | Verified |
+|---|---|---|
+| Reported by the team: the panel opened by clicking a lead's name looked cut at the top. It is a fixed panel (`.drawer-panel`, z-index 1002 over a 1001 backdrop) meant to cover the top bar (platform 11); the theme's bar (1200) hid its first ~115px (name, open / close buttons, Ask BRANIA promo) → while it is open the menu and the bar go to 800 | Oportunidades › list or board › click on the contact | rules injected at 1920px (Family For Life, Mario Garcia): the panel's header shows; after closing, bar 1200 / menu 1300 again |
+| Same report: messages had a "square shadow". The theme paints every thread row (`.message-item > div > div`, meant for system notices on the gray Conversaciones thread) in the page gray; the panel's thread is near white (#F7F9FD), so each message and activity line had a square gray box → transparent inside `.drawer-panel` | Lead panel › Conversaciones | zoom: rounded bubble and activity pill only |
+
+### v1.4.45 (published): WhatsApp template editor
 
 | Change | Where | Verified |
 |---|---|---|

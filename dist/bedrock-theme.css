@@ -8971,6 +8971,22 @@ html:lang(es) body:has(#dashboard-container) .hr-tooltip.tooltip-width.popover-t
 body:has(#whatsapp-v2-wizard-overlay) :is(aside#sidebar-v2, header.hl_header) {
   z-index: 800 !important;
 }
+
+/* ===== v1.4.46 Opportunity lead panel ===== */
+/* Oportunidades › clic en el contacto: the lead panel (.drawer-panel, z-index 1002 over a
+   1001 backdrop) is meant to cover the top bar (platform 11); the theme's bar (1200) hid
+   its first ~115px (name, open / close buttons, Ask BRANIA promo). While the panel is open
+   the menu and the bar go under it, as with the agent builder and the WhatsApp editor. */
+body:has(.drawer-panel) :is(aside#sidebar-v2, header.hl_header) {
+  z-index: 800 !important;
+}
+/* Its conversation thread sits on the platform's near-white #F7F9FD; the theme paints
+   every thread row (.message-item > div > div, meant for system notices on the gray
+   Conversaciones thread) in the page gray, so each message and activity line had a square
+   gray box behind it → transparent here. */
+.drawer-panel .message-item > div > div {
+  background: transparent !important;
+}
 /* ===== v6.33 LAUNCHPAD (sub-cuenta) ===== */
 .launchpad-home #launchpad-setup-guide-heading { color: var(--bb-text-strong) !important; font-weight: 700 !important; font-size: 19px !important; letter-spacing: -.01em; padding-left: 14px; }
 .launchpad-home #launchpad-personalized-title { color: var(--bb-text-strong) !important; font-weight: 600 !important; }
